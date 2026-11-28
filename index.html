@@ -114,12 +114,14 @@
 
   #hero {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: stretch;
     padding-top: 52px;
-    max-width: 860px;
+    padding-bottom: 0;
+    max-width: 960px;
     margin: 0 auto;
     padding-left: 2rem;
     padding-right: 2rem;
@@ -128,22 +130,24 @@
   .terminal-box {
     background: var(--bg2);
     border: 1px solid var(--border2);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
     width: 100%;
     max-width: 100%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
   }
 
   .terminal-titlebar {
     background: var(--bg3);
     border-bottom: 1px solid var(--border);
-    padding: 10px 14px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
   .dot { width: 10px; height: 10px; border-radius: 50%; }
+  #hero .dot { width: 11px; height: 11px; }
   .dot-red { background: #ff5f57; }
   .dot-yellow { background: #ffbd2e; }
   .dot-green { background: #28c840; }
@@ -154,6 +158,7 @@
     font-size: 11px;
     letter-spacing: 0.06em;
   }
+  #hero .terminal-label { font-size: 12px; }
 
   /* Global Scrollbars */
   ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -163,8 +168,11 @@
   * { scrollbar-width: thin; scrollbar-color: var(--border2) var(--bg); }
 
   .terminal-body {
-    padding: 0.625rem 0.75rem 0.625rem 0.875rem;
-    max-height: 420px;
+    padding: 1.25rem 1.5rem;
+    min-height: 360px;
+    max-height: 520px;
+    font-size: 15px;
+    line-height: 1.8;
     overflow-y: auto;
     overflow-x: hidden;
     text-align: left;
@@ -223,7 +231,7 @@
   @keyframes blink { 50% { opacity: 0; } }
 
   .hero-tagline {
-    margin-top: 3rem;
+    margin-top: 0;
     max-width: 700px;
   }
 
@@ -284,10 +292,13 @@
     align-items: center;
     gap: 12px;
     opacity: 0;
-    animation: fadeInNode 0.5s forwards;
     position: relative;
     z-index: 2;
     flex-shrink: 0;
+  }
+
+  .hero-tagline.visible .process-node {
+    animation: fadeInNode 0.5s forwards;
   }
 
   .process-node:nth-child(1) { animation-delay: 0.1s; }
@@ -346,6 +357,9 @@
     left: 0;
     height: 100%;
     width: 0%;
+  }
+
+  .hero-tagline.visible .line-fill {
     animation: fillLine 0.6s forwards ease-in-out;
   }
 
@@ -1442,7 +1456,8 @@
   }
 
   @media (max-width: 640px) {
-    #hero { padding-left: 1.5rem; padding-right: 1.5rem; max-width: 100%; }
+    #hero { padding-left: 1.25rem; padding-right: 1.25rem; max-width: 100%; }
+    #hero .terminal-body { padding: 1rem 1.1rem; min-height: 280px; font-size: 13px; }
     section { padding-left: 1.5rem; padding-right: 1.5rem; }
     footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
     .skill-grid { grid-template-columns: 1fr; }
@@ -1485,18 +1500,21 @@
       <div class="dot dot-red"></div>
       <div class="dot dot-yellow"></div>
       <div class="dot dot-green"></div>
-      <span class="terminal-label">kumail@self — bash</span>
+      <span class="terminal-label">kumail@self · bash</span>
     </div>
     <div class="terminal-body" id="terminal-body">
-      <div class="terminal-line" id="terminal-static"><div class="prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path" id="prompt-path">~</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;whoami</div><div class="output"><span class="val">Syed Muhammad Kumail Rizvi</span><br><span class="key">role&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="dim">→</span>&nbsp;Builder · Learner · Cyber Security Student<br><span class="key">location</span><span class="dim">→</span>&nbsp;Rawalpindi, Pakistan<br><span class="key">edu&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="dim">→</span>&nbsp;BS Cyber Security · FAST-NUCES Islamabad · Class of 2027</div></div>
+      <div class="terminal-line" id="terminal-static"><div class="prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path" id="prompt-path">~</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;whoami</div><div class="output"><span class="val">Syed Muhammad Kumail Rizvi</span><br><span class="key">role&nbsp;&nbsp;</span><span class="dim">→</span>&nbsp;Builder · Learner · Cyber Security Student<br><span class="key">edu&nbsp;&nbsp;&nbsp;</span><span class="dim">→</span>&nbsp;BS Cyber Security · FAST NUCES Islamabad · Class of 2027</div></div>
       <div id="terminal-dynamic"></div>
       <div class="terminal-line" id="active-prompt-line"><div class="prompt" id="active-prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path" id="active-path">~</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;<span class="cursor" id="terminal-cursor"></span></div></div>
     </div>
   </div>
+</section>
 
-  <div class="hero-tagline fade-in" style="transition-delay:0.15s">
+<!-- INTRO -->
+<section id="intro">
+  <div class="hero-tagline fade-in">
     <h1>Building solutions for<br><span class="accent">real problems.</span></h1>
-    <p>Founder of SURGITE. Cyber security student at FAST-NUCES. Learning, innovating, and experimenting in public from Rawalpindi — documenting every step.</p>
+    <p>Founder of Corvenn. Cyber security student at FAST NUCES. Learning, innovating, and experimenting in public, documenting every step.</p>
     <div class="process-pipeline">
       <div class="process-node">
         <div class="node-dot"></div>
@@ -1532,17 +1550,12 @@
     <div class="log-entry">
       <span class="log-type log-build">BUILD</span>
       <span class="log-date">July 2026</span>
-      <div class="log-msg">AMD Developer Hackathon: ACT II — built Inzex Forensics Agent<small>125th place out of 484 teams</small></div>
+      <div class="log-msg">AMD Developer Hackathon: ACT II · built Inzex Forensics Agent<small>125th place out of 484 teams</small></div>
     </div>
     <div class="log-entry">
       <span class="log-type log-build">BUILD</span>
       <span class="log-date">Mar 2026</span>
-      <div class="log-msg">SURGITE MVP complete — Expo/React Native, Mapbox, Supabase, subscription model<small>android APK live · waitlist open</small></div>
-    </div>
-    <div class="log-entry">
-      <span class="log-type log-warn">WARN</span>
-      <span class="log-date">ongoing</span>
-      <div class="log-msg">Revenue: $0.00 — building in the open, no sugarcoating</div>
+      <div class="log-msg">SURGITE MVP complete: Expo/React Native, Mapbox, Supabase, subscription model<small>android APK live · waitlist open</small></div>
     </div>
   </div>
 </section>
@@ -1554,7 +1567,7 @@
     <span class="path-label">/projects</span>
     <span class="title">projects</span>
   </div>
-  <p class="section-intro fade-in">Shipped code, experiments, and things I've actually built — not slide decks.</p>
+  <p class="section-intro fade-in">Shipped code, experiments, and things I've actually built, not slide decks.</p>
 
   <div class="project-grid fade-in">
     <div class="project">
@@ -1564,7 +1577,7 @@
           <span class="project-name"><a href="https://surgiteapp.com" target="_blank" rel="noopener">SURGITE</a></span>
           <span class="project-year">Nov 2025</span>
         </div>
-        <p class="project-desc">Location-based commuter alarm app. Sleep through the ride — not your stop. MVP shipped with Android APK and waitlist live.</p>
+        <p class="project-desc">Location based commuter alarm app. Sleep through the ride, not your stop. MVP shipped with Android APK and waitlist live.</p>
         <div class="project-tags">
           <span class="tag">Expo</span>
           <span class="tag">React Native</span>
@@ -1582,7 +1595,7 @@
           <span class="project-name">Segmented Home Lab with pfSense & Suricata IDS</span>
           <span class="project-year">2025</span>
         </div>
-        <p class="project-desc">Deployed a virtualised security lab with an internal DMZ on pfSense; enforced stateful firewall policies and configured Suricata IDS with the Emerging Threats ruleset, tuning rules to reduce false positives during scanning and pivoting simulations. Hardened a Linux server with SSH key-only authentication and least-privilege iptables rules; validated configuration with Nmap port-scan baselines.</p>
+        <p class="project-desc">Deployed a virtualised security lab with an internal DMZ on pfSense; enforced stateful firewall policies and configured Suricata IDS with the Emerging Threats ruleset, tuning rules to reduce false positives during scanning and pivoting simulations. Hardened a Linux server with SSH key only authentication and least privilege iptables rules; validated configuration with Nmap port scan baselines.</p>
         <div class="project-tags">
           <span class="tag">pfSense</span>
           <span class="tag">Suricata IDS</span>
@@ -1598,10 +1611,10 @@
       <div class="project-index"><span>03</span></div>
       <div class="project-content">
         <div class="project-header">
-          <span class="project-name">Enterprise Network Simulation – Cisco Packet Tracer</span>
+          <span class="project-name">Enterprise Network Simulation · Cisco Packet Tracer</span>
           <span class="project-year">2024</span>
         </div>
-        <p class="project-desc">Simulated a multi-subnet enterprise network with DHCP, DNS, NAT, ACLs, a mail server, and dynamic routing protocols (RIP, OSPF). Performed VLAN design and subnetting calculations; configured inter-VLAN routing and verified end-to-end connectivity across all network segments.</p>
+        <p class="project-desc">Simulated a multi subnet enterprise network with DHCP, DNS, NAT, ACLs, a mail server, and dynamic routing protocols (RIP, OSPF). Performed VLAN design and subnetting calculations; configured inter VLAN routing and verified end to end connectivity across all network segments.</p>
         <div class="project-tags">
           <span class="tag">Cisco Packet Tracer</span>
           <span class="tag">Networking</span>
@@ -1619,7 +1632,7 @@
           <span class="project-name">This Portfolio</span>
           <span class="project-year">2026</span>
         </div>
-        <p class="project-desc">Terminal-styled personal site with directory navigation. Built from scratch — no frameworks, no templates, no sugarcoating.</p>
+        <p class="project-desc">Terminal styled personal site with directory navigation. Built from scratch with no frameworks, no templates, and no sugarcoating.</p>
         <div class="project-tags">
           <span class="tag">HTML</span>
           <span class="tag">CSS</span>
@@ -1637,28 +1650,28 @@
     <span class="path-label">/experience</span>
     <span class="title">experience</span>
   </div>
-  <p class="section-intro fade-in">Where I've been — most recent first.</p>
+  <p class="section-intro fade-in">Where I've been, most recent first.</p>
 
   <div class="experience-panel fade-in">
     <div class="experience-panel-titlebar">
       <div class="dot dot-red"></div>
       <div class="dot dot-yellow"></div>
       <div class="dot dot-green"></div>
-      <span class="terminal-label">kumail@self — /experience</span>
+      <span class="terminal-label">kumail@self · /experience</span>
     </div>
     <div class="experience-panel-body">
       <div class="experience-sidebar" role="tablist">
         <button class="exp-tab active" role="tab" aria-selected="true" data-exp="pepsi" data-path="pepsi">
           <div class="exp-tab-line"><span class="exp-tab-perms">drwxr-xr-x</span><span class="exp-tab-dir">pepsi/</span></div>
-          <span class="exp-tab-period">Jul 2026 – present</span>
+          <span class="exp-tab-period">Jul 2026 to present</span>
         </button>
         <button class="exp-tab" role="tab" aria-selected="false" data-exp="surgite" data-path="surgite">
           <div class="exp-tab-line"><span class="exp-tab-perms">drwxr-xr-x</span><span class="exp-tab-dir">surgite/</span></div>
-          <span class="exp-tab-period">Nov 2025 – present</span>
+          <span class="exp-tab-period">Nov 2025 to present</span>
         </button>
-        <button class="exp-tab" role="tab" aria-selected="false" data-exp="fast" data-path="fast-nuces">
-          <div class="exp-tab-line"><span class="exp-tab-perms">drwxr-xr-x</span><span class="exp-tab-dir">fast-nuces/</span></div>
-          <span class="exp-tab-period">2023 – 2027</span>
+        <button class="exp-tab" role="tab" aria-selected="false" data-exp="fast" data-path="fast">
+          <div class="exp-tab-line"><span class="exp-tab-perms">drwxr-xr-x</span><span class="exp-tab-dir">fast/</span></div>
+          <span class="exp-tab-period">2023 to 2027</span>
         </button>
         <div class="exp-sidebar-footer" id="exp-sidebar-status"><span class="success">→</span> cd pepsi/</div>
       </div>
@@ -1668,12 +1681,12 @@
         <div class="exp-content-prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path">/experience/pepsi</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;cat README.md</div>
         <div class="exp-role">Pepsi Roshan Kal 2026 | Information Technology Intern</div>
         <div class="exp-company">Haidri Beverages Pvt. Ltd. · PepsiCola International Franchise</div>
-        <div class="exp-meta">Jul 2026 – present · Full-time · Rawalpindi, Pakistan (On-site)</div>
+        <div class="exp-meta">Jul 2026 to present · Full time · On site</div>
         <div class="exp-highlights">
-          <div class="exp-highlight">Developed a Flutter-based mobile application for a Food Audit website, focusing on clean UX and reliable data handling</div>
-          <div class="exp-highlight">Collected and organized ISO-compliant hardware and internet infrastructure data across Haidri Beverages’ employee base</div>
+          <div class="exp-highlight">Developed a Flutter mobile application for a Food Audit website, focusing on clean UX and reliable data handling</div>
+          <div class="exp-highlight">Collected and organized ISO compliant hardware and internet infrastructure data across Haidri Beverages’ employee base</div>
           <div class="exp-highlight">Proposed solutions across multiple IT domains to improve efficiency and infrastructure reliability</div>
-          <div class="exp-highlight">Gained hands-on exposure to SAP, deepening understanding of enterprise resource planning systems</div>
+          <div class="exp-highlight">Gained hands on exposure to SAP, deepening understanding of enterprise resource planning systems</div>
         </div>
       </div>
 
@@ -1681,31 +1694,31 @@
         <div class="exp-content-prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path">/experience/surgite</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;cat README.md</div>
         <div class="exp-role">Founder</div>
         <div class="exp-company"><a href="https://www.surgiteapp.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SURGITE</a></div>
-        <div class="exp-meta">Nov 2025 – present · <a href="https://www.surgiteapp.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">surgiteapp.com</a></div>
-        <p class="exp-body">Location-based commuter alarm app. Sleep through the ride — not your stop. MVP shipped with Android APK live and waitlist open.</p>
+        <div class="exp-meta">Nov 2025 to present · <a href="https://www.surgiteapp.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">surgiteapp.com</a></div>
+        <p class="exp-body">Location based commuter alarm app. Sleep through the ride, not your stop. MVP shipped with Android APK live and waitlist open.</p>
         <div class="exp-highlights">
           <div class="exp-highlight">Built with Expo, React Native, Mapbox, and Supabase</div>
-          <div class="exp-highlight">End-to-end product: design, development, and deployment</div>
+          <div class="exp-highlight">End to end product: design, development, and deployment</div>
           <div class="exp-highlight">First mobile product shipped to real users</div>
         </div>
       </div>
 
       <div class="exp-pane" id="exp-fast" role="tabpanel">
-        <div class="exp-content-prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path">/experience/fast-nuces</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;cat README.md</div>
+        <div class="exp-content-prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path">/experience/fast</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;cat README.md</div>
         <div class="exp-role">Cyber Security Student</div>
-        <div class="exp-company">FAST-NUCES Islamabad</div>
-        <div class="exp-meta">2023 – 2027 · Class of 2027</div>
+        <div class="exp-company">FAST NUCES Islamabad</div>
+        <div class="exp-meta">2023 to 2027 · Class of 2027</div>
         <p class="exp-body">Pursuing BS Cyber Security. Building in security, design, and competition alongside coursework.</p>
         <div class="exp-entries">
           <div class="exp-entry">
-            <div class="exp-entry-title">NaSCon Creative Officer – FAST Islamabad</div>
-            <div class="exp-entry-date">Jan '25 – May '25</div>
+            <div class="exp-entry-title">NaSCon Creative Officer · FAST Islamabad</div>
+            <div class="exp-entry-date">Jan '25 to May '25</div>
             <p class="exp-entry-desc">Led visual identity design for NaSCon'25; produced event posts, logos, and social media content that measurably elevated the event's brand presence over prior editions.</p>
           </div>
           <div class="exp-entry">
-            <div class="exp-entry-title">GDGOC Creative Officer – FAST Islamabad</div>
-            <div class="exp-entry-date">Sep '24 – Sep '25</div>
-            <p class="exp-entry-desc">Designed event branding and promotional materials; coordinated cross-campus design alignment with GDGOC chapters at COMSATS, IST, and other universities.</p>
+            <div class="exp-entry-title">GDGOC Creative Officer · FAST Islamabad</div>
+            <div class="exp-entry-date">Sep '24 to Sep '25</div>
+            <p class="exp-entry-desc">Designed event branding and promotional materials; coordinated cross campus design alignment with GDGOC chapters at COMSATS, IST, and other universities.</p>
           </div>
         </div>
       </div>
@@ -1744,10 +1757,10 @@
       <div class="project-index"><span>02</span></div>
       <div class="project-content">
         <div class="project-header">
-          <span class="project-name">CTF (Capture The Flag) – NaSCon'25</span>
+          <span class="project-name">CTF (Capture The Flag) · NaSCon'25</span>
           <span class="project-year">April 2025</span>
         </div>
-        <p class="project-desc">Reached the final round and secured 8th position among the 26 finalist teams in NaSCon's national-level cybersecurity CTF competition. Solved practical challenges across cryptography, web exploitation, reverse engineering, and steganography.</p>
+        <p class="project-desc">Reached the final round and secured 8th position among the 26 finalist teams in NaSCon's national level cybersecurity CTF competition. Solved practical challenges across cryptography, web exploitation, reverse engineering, and steganography.</p>
         <div class="project-tags">
           <span class="tag">Cybersecurity</span>
           <span class="tag">CTF</span>
@@ -1840,14 +1853,14 @@
       <div class="dot dot-red"></div>
       <div class="dot dot-yellow"></div>
       <div class="dot dot-green"></div>
-      <span class="terminal-label">kumail@self — /certifications</span>
+      <span class="terminal-label">kumail@self · /certifications</span>
     </div>
     <div class="cert-panel-body">
       <div class="cert-terminal-prompt"><span class="user">kumail</span><span class="at">@</span><span class="host">self</span>&nbsp;<span class="path">/certifications</span>&nbsp;<span style="color:var(--green)">$</span>&nbsp;<span class="cmd">openssl verify *.crt</span></div>
       <div class="cert-grid">
         <div class="cert-card">
           <div class="cert-card-top">
-            <span class="cert-id">cert-001.crt</span>
+            <span class="cert-id">cert_001.crt</span>
             <span class="cert-status">verified</span>
           </div>
           <div class="cert-icon">G</div>
@@ -1855,11 +1868,11 @@
             <div class="cert-name">Google Foundations of Cybersecurity</div>
             <div class="cert-issuer">Google · Cybersecurity Certificate</div>
           </div>
-          <div class="cert-verify"><span>OK</span> — signature valid</div>
+          <div class="cert-verify"><span>OK</span> · signature valid</div>
         </div>
         <div class="cert-card">
           <div class="cert-card-top">
-            <span class="cert-id">cert-002.crt</span>
+            <span class="cert-id">cert_002.crt</span>
             <span class="cert-status">verified</span>
           </div>
           <div class="cert-icon">G</div>
@@ -1867,7 +1880,7 @@
             <div class="cert-name">Google Tools of the Trade: Linux and SQL</div>
             <div class="cert-issuer">Google · Cybersecurity Certificate</div>
           </div>
-          <div class="cert-verify"><span>OK</span> — signature valid</div>
+          <div class="cert-verify"><span>OK</span> · signature valid</div>
         </div>
       </div>
     </div>
@@ -1881,7 +1894,7 @@
     <span class="path-label">/setup</span>
     <span class="title">setup</span>
   </div>
-  <p class="section-intro fade-in">The machines I build on — desktop battlestation and portable rig.</p>
+  <p class="section-intro fade-in">The machines I build on: desktop battlestation and portable rig.</p>
 
   <div class="setup-grid fade-in">
     <a href="setup-pc.html" class="setup-card">
@@ -1952,7 +1965,7 @@
       </div>
       <div class="contact-info">
         <div class="contact-platform">linkedin</div>
-        <div class="contact-handle">syed-muhammad-kumail-rizvi</div>
+        <div class="contact-handle">Syed Muhammad Kumail Rizvi</div>
       </div>
     </a>
     <a class="contact-item email" href="mailto:syedmuhammadkumailrizvi@gmail.com" aria-label="Email">
@@ -1975,7 +1988,7 @@
     <span class="path-label">/ventures</span>
     <span class="title">ventures</span>
   </div>
-  <p class="section-intro fade-in">Learning, innovating, and experimenting — turning ideas into ventures that solve real problems. Building in public, failing forward, shipping anyway.</p>
+  <p class="section-intro fade-in">Learning, innovating, and experimenting, turning ideas into ventures that solve real problems. Building in public, failing forward, shipping anyway.</p>
 
   <div class="venture-grid fade-in">
     <div class="venture">
@@ -1983,7 +1996,7 @@
         <span class="venture-name">SURGITE</span>
         <span class="venture-status status-live">live · waitlist</span>
       </div>
-      <p class="venture-desc">Location-based commuter alarm app. Sleep through the ride — not your stop.</p>
+      <p class="venture-desc">Location based commuter alarm app. Sleep through the ride, not your stop.</p>
       <div class="venture-tags">
         <span class="tag">Expo</span>
         <span class="tag">React Native</span>
@@ -1997,7 +2010,7 @@
 </section>
 
 <footer>
-  <span>Syed Muhammad Kumail Rizvi · rawalpindi, pk</span>
+  <span>Syed Muhammad Kumail Rizvi</span>
   <span style="color:var(--green)">learning · innovating · experimenting</span>
   <span>© 2026 Syed Muhammad Kumail Rizvi</span>
 </footer>
@@ -2020,12 +2033,12 @@
 
   const dirListings = {
     '/projects': 'surgite/  homelab/  portfolio/',
-    '/experience': 'pepsi/  surgite/  fast-nuces/',
-    '/competitions': 'amd-hackathon/  nascon-ctf/',
+    '/experience': 'pepsi/  surgite/  fast/',
+    '/competitions': 'amd_hackathon/  nascon_ctf/',
     '/skills': 'languages/  frontend/  backend/  cybersecurity/  tools/',
-    '/certifications': 'google-cybersecurity/  google-linux-sql/',
+    '/certifications': 'google_cybersecurity/  google_linux_sql/',
     '/setup': 'pc/  laptop/',
-    '/log': 'build.log  warn.log',
+    '/log': 'build.log',
     '/contact': 'instagram  x  github  linkedin  email',
     '/ventures': 'surgite/',
   };
